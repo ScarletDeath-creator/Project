@@ -1,39 +1,49 @@
-#include <iostream>
+#include<iostream>
 using namespace std;
 
-class Point
+class Point 
 {
-private: // реализация
-	int x; // поле обьекта
-	int y; // поле обьекта
-	char s; // поле обьекта
-public: // интерфейс обьекта
-	void Print()
-	{
-		cout << s << "x: " << x << "\tY" << y << endl;
-	}
-	void Init(char t, int _x, int _y)
-	{
-		s = t;
-		x = _x;
-		y = _y;
-	}
+private: 
+    int x; 
+    int y; 
+    char symbol; 
+public:   
+    void Print()  
+    {
+        cout << symbol << "-> X: " << x << "\tY: " << y << endl;
+    }
+    void Init(char t, int _x, int _y) 
+    {
+        symbol = t;
+        x = _x;
+        y = _y;
+    }
+    void Sum(Point b)
+    {
+        cout << "X: " << x + b.x << "\tY: " << y + b.y << endl;
+    }
+    void Min(Point b)
+    {
+        cout << "X: " << x - b.x << "\tY: " << y - b.y << endl;
+    }
+    void Mul(Point b)
+    {
+        cout << "X: " << x * b.x << "\tY: " << y * b.y << endl;
+    }
+
 };
-
-void Sum(Point b)
+int main() 
 {
-	cout << "X: " << x + b.x << "\tY: " << y + b.y << endl;
-}
+    Point a, b;
+    //cout << sizeof(a) << endl; // 12
 
-int main()
-{
-	Point a, b;
+    a.Init('A', 10, -20);
+    a.Print();
 
-	a.Init('A', 10, - 20);
-	a.Print();
+    b.Init('B', 5, 16);
+    b.Print();
 
-	b.Init('B', 5, 16);
-	b.Print();
-
-	a.Sum(b);
+    a.Sum(b);
+    a.Min(b);
+    a.Mul(b);
 }
